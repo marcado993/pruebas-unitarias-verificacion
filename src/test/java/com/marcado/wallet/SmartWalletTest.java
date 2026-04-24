@@ -41,4 +41,15 @@ class SmartWalletTest {
         assertEquals(102.0, billetera.getBalance());
         assertTrue(billetera.isActive());
     }
+
+    @Test
+    void debeDesactivarBilleteraAlQuedarEnCero() {
+        billetera.deposit(50.0);
+
+        boolean resultado = billetera.retiro(50.0);
+
+        assertTrue(resultado);
+        assertEquals(0.0, billetera.getBalance());
+        assertTrue(!billetera.isActive());
+    }
 }
