@@ -8,19 +8,18 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SmartWalletTest {
 
-    private SmartWallet wallet;
+    private SmartWallet billetera;
 
     @BeforeEach
     void setUp() {
-        wallet = new SmartWallet("Standard");
+        billetera = new SmartWallet("Standard");
     }
 
     @Test
-    void shouldDepositValidAmount() {
-        boolean result = wallet.deposit(50.0);
+    void debeDepositarMontoValido() {
+        boolean resultado = billetera.deposit(50.0);
 
-        assertTrue(result);
-        assertEquals(50.0, wallet.getBalance());
+        assertTrue(resultado);
+        assertEquals(50.0, billetera.getBalance());
     }
-
 }

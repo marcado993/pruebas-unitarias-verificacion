@@ -34,6 +34,10 @@ public class SmartWallet {
         return true;
     }
 
+    public boolean withdraw(double amount) {
+        return retiro(amount);
+    }
+
     public boolean retiro(double monto) {
         if (monto <= 0) {
             return false;
