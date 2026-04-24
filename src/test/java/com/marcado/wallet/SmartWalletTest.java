@@ -71,4 +71,12 @@ class SmartWalletTest {
         assertTrue(resultado);
         assertEquals(5000.0, billetera.getBalance());
     }
+
+    @Test
+    void debeRechazarDepositoNegativo() {
+        boolean resultado = billetera.deposit(-10.0);
+
+        assertTrue(!resultado);
+        assertEquals(0.0, billetera.getBalance());
+    }
 }
