@@ -22,4 +22,12 @@ class SmartWalletTest {
         assertTrue(resultado);
         assertEquals(50.0, billetera.getBalance());
     }
+
+    @Test
+    void debeAplicarCashbackAlDepositarMasDeCien() {
+        boolean resultado = billetera.deposit(200.0);
+
+        assertTrue(resultado);
+        assertEquals(202.0, billetera.getBalance());
+    }
 }
