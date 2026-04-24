@@ -63,7 +63,10 @@ class SmartWalletTest {
 
     @Test
     void debePermitirSaldoExactoDeCincoMil() {
-        boolean resultado = billetera.deposit(5000.0);
+        boolean resultado = true;
+        for (int i = 0; i < 50; i++) {
+            resultado = billetera.deposit(100.0) && resultado;
+        }
 
         assertTrue(resultado);
         assertEquals(5000.0, billetera.getBalance());
