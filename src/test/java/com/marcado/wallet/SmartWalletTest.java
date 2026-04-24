@@ -79,4 +79,18 @@ class SmartWalletTest {
         assertTrue(!resultado);
         assertEquals(0.0, billetera.getBalance());
     }
+
+    @Test
+    void debeRechazarRetirosInvalidosYSaldoInsuficiente() {
+        boolean retiroCero = billetera.retiro(0.0);
+        boolean retiroNegativo = billetera.retiro(-5.0);
+
+        billetera.deposit(50.0);
+        boolean retiroSinSaldoSuficiente = billetera.retiro(100.0);
+
+        assertTrue(!retiroCero);
+        assertTrue(!retiroNegativo);
+        assertTrue(!retiroSinSaldoSuficiente);
+        assertEquals(50.0, billetera.getBalance());
+    }
 }
